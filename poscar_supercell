@@ -1,0 +1,18 @@
+#!/usr/bin/env python3
+import sys
+from pathlib import Path
+from pymatgen.core import Structure
+
+if len(sys.argv) < 5:
+    print('用法: poscar_supercell POSCAR na nb nc')
+    print('示例: poscar_supercell POSCAR 2 2 2')
+    sys.exit(1)
+
+src  = Path(sys.argv[1])
+na, nb, nc = map(int, sys.argv[2:5])
+dst  = src.with_name(f'{src.stem}_{na}{nb}{nc}{src.suffix}')
+
+s = Structure.from_file(src)
+s.make_supercell([na, nb, nc])
+s.to(fmt='poscar', filename=str(dst))
+print(f'已生成 {na}×{nb}×{nc} 超胞：{dst}')

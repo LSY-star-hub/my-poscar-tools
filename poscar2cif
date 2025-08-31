@@ -1,0 +1,9 @@
+#!/usr/bin/env python3
+import sys
+from pathlib import Path
+from pymatgen.core import Structure
+
+src = Path(sys.argv[1]).expanduser().resolve()
+dst = src.with_suffix('.cif')
+Structure.from_file(src).to(fmt='cif', filename=str(dst))
+print('已生成', dst)
